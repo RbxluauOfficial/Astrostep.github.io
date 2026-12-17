@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff6900">
+    <meta name="description" content="Take the first step toward your birth chart.">
+    <title>Astro Step</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="illustration.js"></script>
+    <script defer src="language.js"></script>
+    <script defer src="wrapped.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="language" role="group" aria-label="Language">
+        <button type="button" data-language="ka" lang="ka" aria-label="ქართული" title="ქართული" aria-pressed="false">
+          <span class="flag flag-georgia" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button type="button" data-language="en" lang="en" aria-label="English" title="English" aria-pressed="true">
+          <span class="flag" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <section class="intro screen" id="intro" aria-labelledby="site-title">
+        <canvas class="illustration logo" id="logo" width="620" height="360" aria-hidden="true"></canvas>
+        <h1 id="site-title" data-copy="title">Astro Step</h1>
+        <p class="tagline" data-copy="tagline">Meet the sky you were born under.</p>
+        <button class="primary begin" id="begin" type="button" data-copy="begin">Begin</button>
+      </section>
+
+      <section class="details screen" id="details" aria-labelledby="details-title" hidden>
+        <button class="back" id="back" type="button" data-copy="back">Back</button>
+        <h2 id="details-title" tabindex="-1" data-copy="details">Personal Details</h2>
+        <form id="birth-form">
+          <div class="field">
+            <label for="name" data-copy="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="120" required>
+          </div>
+          <fieldset class="field">
+            <legend data-copy="gender">Gender</legend>
+            <div class="gender">
+              <label><input name="gender" type="radio" value="Male" required><span data-copy="male">Male</span></label>
+              <label><input name="gender" type="radio" value="Female"><span data-copy="female">Female</span></label>
+            </div>
+          </fieldset>
+          <div class="date-and-time">
+            <div class="field">
+              <label for="birth-date" data-copy="birthDate">Birth Date</label>
+              <input id="birth-date" name="birthDate" type="date" aria-describedby="date-example" required>
+              <small id="date-example" data-copy="dateExample">e.g. January 16, 2013</small>
+            </div>
+            <div class="field">
+              <label for="birth-time" data-copy="birthTime">Birth Time</label>
+              <input id="birth-time" name="birthTime" type="time" aria-describedby="time-example">
+              <small id="time-example" data-copy="timeExample">Optional, e.g. 11:50 AM</small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="birth-location" data-copy="birthLocation">Birth Location</label>
+            <input id="birth-location" name="birthLocation" type="text" placeholder="Tbilisi, Georgia by default" maxlength="160">
+          </div>
+          <button class="primary submit" type="submit" data-copy="continue">Continue</button>
+        </form>
+      </section>
+
+      <section class="working screen" id="working" aria-labelledby="working-title" hidden>
+        <canvas class="illustration journey" id="journey" width="620" height="360" aria-hidden="true"></canvas>
+        <h2 id="working-title" tabindex="-1" data-copy="working">Your birth Chart's in works!</h2>
+        <button class="reset" id="reset" type="button" data-copy="reset">Start over</button>
+      </section>
+
+      <section class="wrapped screen" id="wrapped" aria-labelledby="wrapped-heading" hidden>
+        <header class="wrapped-header">
+          <button class="back" id="wrapped-close" type="button" data-copy="closeWrapped">Close Wrapped</button>
+          <p id="wrapped-name"></p>
+          <div class="wrapped-participants" id="wrapped-participants" hidden>
+            <label for="wrapped-select" data-copy="participant">Participant</label>
+            <select id="wrapped-select"></select>
+          </div>
+        </header>
+        <p class="wrapped-language-note" id="wrapped-language-note" role="status" hidden></p>
+        <article class="wrapped-card" id="wrapped-card">
+          <div class="wrapped-copy">
+            <p class="wrapped-chapter" id="wrapped-chapter"></p>
+            <p class="wrapped-label" id="wrapped-label" hidden></p>
+            <h2 id="wrapped-heading" tabindex="-1"></h2>
+            <div class="wrapped-content" id="wrapped-content"></div>
+          </div>
+        </article>
+        <div class="wrapped-controls">
+          <button class="primary" id="wrapped-prev" type="button" data-copy="previous">Previous</button>
+          <div class="wrapped-progress">
+            <progress id="wrapped-progress" max="12" value="1"></progress>
+            <span id="wrapped-count" aria-hidden="true"></span>
+          </div>
+          <button class="primary" id="wrapped-next" type="button" data-copy="next">Next</button>
+        </div>
+      </section>
+
+      <details class="management" id="management">
+        <summary data-copy="management">managment</summary>
+        <div class="management-panel">
+          <button class="primary download" id="download" type="button" data-copy="download">Download JSON file</button>
+          <a class="management-link" href="astrology-wrapped-instructions.json" download data-copy="downloadInstructions">Download ChatGPT instructions</a>
+          <button class="primary download" id="wrapped-import" type="button" data-copy="importWrapped">Import Wrapped JSON</button>
+          <input id="wrapped-file" type="file" accept=".json,application/json" hidden>
+          <p class="import-status" id="wrapped-error" role="alert"></p>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>
